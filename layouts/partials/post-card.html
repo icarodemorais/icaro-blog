@@ -1,0 +1,14 @@
+<article class="post-card">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <div class="post-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+    {{ if .Params.tags }}
+    <span class="tags">
+      {{ range .Params.tags }}
+      <a class="tag" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>
+      {{ end }}
+    </span>
+    {{ end }}
+  </div>
+  <p class="post-summary">{{ .Summary }}</p>
+</article>

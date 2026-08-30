@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="intro">
+  {{ .Content }}
+</section>
+
+<section class="post-list">
+  {{ $posts := where .Site.RegularPages "Type" "posts" }}
+  {{ range first 10 $posts }}
+    {{ partial "post-card.html" . }}
+  {{ end }}
+</section>
+
+{{ if gt (len (where .Site.RegularPages "Type" "posts")) 10 }}
+<p><a href="{{ "/posts/" | relURL }}">Ver todos os posts →</a></p>
+{{ end }}
+{{ end }}

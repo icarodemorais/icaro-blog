@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1>Posts marcados com #{{ .Title }}</h1>
+<section class="post-list">
+  {{ range .Pages }}
+    {{ partial "post-card.html" . }}
+  {{ end }}
+</section>
+{{ end }}

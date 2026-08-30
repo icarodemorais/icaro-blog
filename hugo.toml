@@ -1,0 +1,48 @@
+baseURL = "https://SEUDOMINIO.com.br/"
+languageCode = "pt-BR"
+title = "Meu Blog"
+paginate = 8
+enableRobotsTXT = true
+copyright = "© {year} Meu Blog"
+
+[params]
+  description = "Um blog pessoal sobre o que eu tô aprendendo e pensando."
+  author = "Seu Nome"
+  showReadingTime = true
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+    lineNos = false
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[menu]
+  [[menu.main]]
+    name = "Início"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "Posts"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "Tags"
+    url = "/tags/"
+    weight = 3
+  [[menu.main]]
+    name = "Arquivo"
+    url = "/arquivo/"
+    weight = 4
+  [[menu.main]]
+    name = "Busca"
+    url = "/busca/"
+    weight = 5
