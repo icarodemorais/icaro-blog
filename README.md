@@ -1,6 +1,6 @@
 # Meu Blog (Hugo)
 
-Blog estático, minimalista, com posts em markdown, código com highlight, imagens, tags, arquivo por data e busca (Pagefind). Deploy automático no GitHub Pages a cada push.
+Blog estático, minimalista, com posts em markdown, código com highlight, imagens, tags, arquivo por data e busca. Tema: [PaperMod](https://github.com/adityatelange/hugo-PaperMod) (vendorizado em `themes/PaperMod/`). Deploy automático no GitHub Pages a cada push.
 
 ## Antes de publicar — 3 ajustes
 
@@ -22,14 +22,17 @@ git push -u origin main
 
 No GitHub, no repositório:
 
-1. **Settings → Pages → Build and deployment → Source**: escolha **GitHub Actions** (não "Deploy from a branch"). O workflow em `.github/workflows/hugo.yml` já faz o resto sozinho a partir do próximo push.
-2. **Settings → Pages → Custom domain**: digite seu domínio e salve.
+1. **Settings → Pages → Build and deployment → Source**: escolha **GitHub Actions** (não "Deploy from a branch"). O workflow em `.github/workflows/hugo.yml` faz build + deploy sozinho a cada push na `main` (ou manualmente pela aba **Actions → Deploy Hugo site to GitHub Pages → Run workflow**).
+2. **Domínio próprio** (faça só quando o DNS já estiver pronto — ver passo 3):
+   - Crie o arquivo `static/CNAME` com **uma linha**, só o domínio (ex. `blog.seudominio.com.br`). O Hugo copia ele pro `public/` a cada build e o Pages passa a servir nesse domínio. **É a forma recomendada** com deploy via Actions (o campo "Custom domain" em Settings → Pages se preenche sozinho a partir dele).
 3. No seu provedor de DNS, aponte o domínio pro GitHub:
-   - Domínio raiz (`seudominio.com.br`): registros **A** apontando para `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   - Subdomínio (`blog.seudominio.com.br`): registro **CNAME** apontando para `SEU_USUARIO.github.io`.
-4. Espere o DNS propagar (minutos a poucas horas) e marque **Enforce HTTPS** nas configurações do Pages.
+   - Domínio raiz (`seudominio.com.br`): 4 registros **A** → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (e opcionalmente **AAAA** → `2606:50c0:8000::153` … `8003::153`).
+   - Subdomínio (`blog.seudominio.com.br`): um registro **CNAME** → `SEU_USUARIO.github.io`.
+4. Espere o DNS propagar (minutos a poucas horas). Em **Settings → Pages**, confirme que o domínio aparece verificado e marque **Enforce HTTPS**.
 
-Depois disso, todo `git push` na branch `main` builda e publica sozinho — incluindo a busca, que é reindexada a cada deploy.
+> Antes de configurar o domínio, o site já fica no ar em `https://SEU_USUARIO.github.io/icaro-blog/`. O workflow injeta o `--baseURL` certo automaticamente nos dois casos, então não precisa mexer no `baseURL` do `hugo.toml` pro deploy (ele só vale pra build local).
+
+Depois disso, todo `git push` na branch `main` builda e publica sozinho — incluindo o índice da busca, refeito a cada deploy.
 
 ## Como escrever um post novo
 
@@ -60,13 +63,13 @@ Seu texto aqui, em markdown normal.
 hugo server -D
 ```
 
-Abre em `http://localhost:1313`. `-D` mostra também os rascunhos (`draft: true`). A busca (Pagefind) **não funciona no servidor local** — só no site publicado, porque o índice é gerado no build.
+Abre em `http://localhost:1313`. `-D` mostra também os rascunhos (`draft: true`). A busca (nativa do PaperMod, via Fuse.js) **funciona no servidor local** — o índice `index.json` é gerado no próprio build.
 
 ## Onde cada requisito foi resolvido
 
-- **Tema simples, conteúdo em primeiro lugar**: CSS próprio e minimalista em `static/css/style.css` — tipografia grande, sem elementos decorativos. Fácil de trocar depois.
-- **Publicar fácil, com imagem e código**: `hugo new content posts/...` + markdown puro.
-- **Busca por palavra**: página `/busca/`, via Pagefind (roda 100% no navegador, sem servidor).
+- **Tema simples, conteúdo em primeiro lugar**: [PaperMod](https://github.com/adityatelange/hugo-PaperMod), configurado em `hugo.toml` (`[params]`). Modo claro/escuro automático, sem elementos decorativos. Ajustes de aparência vão em `hugo.toml`; overrides pontuais em `layouts/` na raiz do projeto.
+- **Publicar fácil, com imagem e código**: `hugo new content posts/...` + markdown puro. Highlight de código via Chroma (`disableHLJS = true`).
+- **Busca por palavra**: página `/busca/` (`layout: "search"`), busca nativa do PaperMod com Fuse.js sobre o `index.json` gerado no build.
 - **Filtro por tag**: páginas `/tags/` e `/tags/<tag>/`.
 - **Filtro por data**: página `/arquivo/`, agrupada por ano.
 - **Domínio próprio, de graça**: GitHub Pages com custom domain (ver acima).

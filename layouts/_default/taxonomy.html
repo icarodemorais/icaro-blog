@@ -1,8 +1,0 @@
-{{ define "main" }}
-<h1>Tags</h1>
-<div class="tag-cloud">
-  {{ range .Data.Terms.Alphabetical }}
-  <a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span class="tag-count">({{ .Count }})</span></a>
-  {{ end }}
-</div>
-{{ end }}

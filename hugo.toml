@@ -1,29 +1,84 @@
 baseURL = "https://SEUDOMINIO.com.br/"
-languageCode = "pt-BR"
+defaultContentLanguage = "pt"
 title = "Meu Blog"
-paginate = 8
-enableRobotsTXT = true
-copyright = "© {year} Meu Blog"
 
-[params]
-  description = "Um blog pessoal sobre o que eu tô aprendendo e pensando."
-  author = "Seu Nome"
-  showReadingTime = true
+theme = "PaperMod"
+
+enableRobotsTXT = true
+enableInlineShortcodes = true
+enableEmoji = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 8
+
+[minify]
+  disableXML = true
+  minifyOutput = true
 
 [taxonomies]
   tag = "tags"
 
+[outputs]
+  # JSON é necessário para o índice da busca do PaperMod
+  home = ["HTML", "RSS", "JSON"]
+
 [markup]
   [markup.highlight]
-    style = "monokai"
-    lineNos = false
     noClasses = false
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    tabWidth = 4
   [markup.goldmark.renderer]
     unsafe = true
 
-[outputs]
-  home = ["HTML", "RSS"]
-  section = ["HTML", "RSS"]
+[params]
+  env = "production"
+  description = "Um blog pessoal sobre o que eu tô aprendendo e pensando."
+  author = "Icaro de Morais"
+  DateFormat = "02 Jan 2006"
+  defaultTheme = "auto"
+  disableThemeToggle = false
+
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowRssButtonInSectionTermList = true
+  ShowToc = true
+  TocOpen = false
+  ShowFullTextinRSS = true
+  comments = false
+
+  [params.homeInfoParams]
+    Title = "Oi! 👋"
+    Content = "Esse é meu espaço pra escrever sobre o que eu tô aprendendo, testando ou só pensando. Sem enfeite, só o conteúdo."
+
+  [params.assets]
+    # Usa o Chroma (highlight nativo do Hugo) em vez do highlight.js do tema
+    disableHLJS = true
+    # favicon = "/favicon.ico"
+
+  # Ajuste fino da busca nativa do PaperMod (Fuse.js)
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    threshold = 0.4
+    minMatchCharLength = 2
+    keys = ["title", "permalink", "summary", "content"]
+
+  # Ícones sociais no topo (descomente e ajuste os que quiser)
+  # [[params.socialIcons]]
+  #   name = "github"
+  #   url = "https://github.com/SEU_USUARIO"
+  # [[params.socialIcons]]
+  #   name = "rss"
+  #   url = "/index.xml"
 
 [menu]
   [[menu.main]]
@@ -46,3 +101,11 @@ copyright = "© {year} Meu Blog"
     name = "Busca"
     url = "/busca/"
     weight = 5
+
+# Bloco de idioma fica por ÚLTIMO: chaves "soltas" após [languages.pt]
+# seriam absorvidas pela tabela do idioma.
+[languages]
+  [languages.pt]
+    locale = "pt-BR"
+    label = "Português"
+    weight = 1

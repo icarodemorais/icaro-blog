@@ -1,0 +1,12 @@
+# Build output (gerado pelo Hugo / GitHub Actions)
+/public/
+
+# Cache de assets processados (Hugo Pipes)
+/resources/_gen/
+hugo_stats.json
+
+# Lock de build
+.hugo_build.lock
+
+# macOS
+.DS_Store
